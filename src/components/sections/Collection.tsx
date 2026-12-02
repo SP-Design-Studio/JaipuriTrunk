@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Image from "next/image";
+import Link from "next/link";
 import { useHasAsset } from "@/components/AssetProvider";
 import { Monogram } from "@/components/Logo";
 import { categories } from "@/lib/products";
@@ -244,6 +245,18 @@ export default function Collection() {
             </li>
           ))}
         </ol>
+      </div>
+
+      <div className="mx-auto mt-[var(--space-4)] flex max-w-[1600px] flex-wrap items-end justify-between gap-x-8 gap-y-[var(--space-2)] px-[var(--gutter)]">
+        <p className="display max-w-[18ch] text-[clamp(1.8rem,4vw,3.4rem)] leading-[1.05] tracking-[-0.01em]">
+          Every piece, with its price.
+        </p>
+        <Link
+          href="/catalogue"
+          className="label bg-maroon text-cream hover:bg-maroon-deep inline-flex min-h-14 items-center gap-3 px-8 transition-colors"
+        >
+          Browse the catalogue <span aria-hidden="true">→</span>
+        </Link>
       </div>
 
       <div className="h-[var(--space-section)]" />

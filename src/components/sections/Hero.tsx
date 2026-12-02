@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -109,12 +110,20 @@ export default function Hero({
         <ScrollLink href="/" aria-label={`${site.name}, back to the top`}>
           <Wordmark className="text-marigold h-[1.05rem] w-auto sm:h-[1.2rem]" />
         </ScrollLink>
-        <ScrollLink
-          href="/#notify"
-          className="label hover:text-marigold inline-flex min-h-11 items-center border-b border-current/40 pb-0.5 transition-colors"
-        >
-          Notify me
-        </ScrollLink>
+        <nav className="flex items-center gap-[var(--space-2)]">
+          <Link
+            href="/catalogue"
+            className="label hover:text-marigold inline-flex min-h-11 items-center border-b border-current/40 pb-0.5 transition-colors"
+          >
+            Catalogue
+          </Link>
+          <ScrollLink
+            href="/#notify"
+            className="label hover:text-marigold inline-flex min-h-11 items-center border-b border-current/40 pb-0.5 transition-colors"
+          >
+            Notify me
+          </ScrollLink>
+        </nav>
       </header>
 
       <div className="h-stage relative z-10 flex flex-1 flex-col items-center justify-center px-[var(--gutter)] py-[var(--space-2)] text-center">
@@ -159,6 +168,12 @@ export default function Hero({
             />
           </div>
           <p className="label text-cream/70">In {site.city.to}</p>
+          <Link
+            href="/catalogue"
+            className="label bg-marigold text-maroon-deep hover:bg-cream mt-[var(--space-1)] inline-flex min-h-12 items-center gap-3 px-7 transition-colors"
+          >
+            Browse the catalogue <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
 

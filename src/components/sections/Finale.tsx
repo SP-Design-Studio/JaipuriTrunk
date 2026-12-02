@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -94,6 +95,16 @@ export default function Finale() {
             <div className="f-rise mt-[var(--space-3)]">
               <NotifyForm />
             </div>
+            <p className="f-rise text-ink/60 mt-[var(--space-2)] text-[clamp(0.95rem,1.3vw,1.1rem)] font-light">
+              Or{" "}
+              <Link
+                href="/catalogue"
+                className="text-maroon hover:text-maroon-deep border-b border-current/40 transition-colors"
+              >
+                browse the catalogue
+              </Link>{" "}
+              and ask about a product now.
+            </p>
           </div>
         </div>
       </div>
@@ -129,6 +140,9 @@ export default function Finale() {
             </a>
           </p>
           <div className="flex flex-wrap gap-x-8 gap-y-1">
+            <Link href="/catalogue" className={link}>
+              Catalogue
+            </Link>
             <a
               href={site.social.instagram}
               target="_blank"

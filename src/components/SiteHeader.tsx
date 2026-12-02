@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import ScrollLink from "@/components/ScrollLink";
 import { Wordmark } from "@/components/Logo";
@@ -63,6 +64,13 @@ export default function SiteHeader() {
         <p className="label text-maroon/60 hidden sm:block">
           {site.eyebrow} · {launch.day} {launch.month}
         </p>
+        <Link
+          href="/catalogue"
+          tabIndex={shown ? 0 : -1}
+          className="label text-maroon hover:text-maroon-deep inline-flex min-h-10 items-center border-b border-current/40"
+        >
+          Catalogue
+        </Link>
         <ScrollLink
           href="/#notify"
           tabIndex={shown ? 0 : -1}

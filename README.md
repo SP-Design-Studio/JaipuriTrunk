@@ -103,6 +103,27 @@ nothing configured the route still returns 200 and logs the address, so the form
 never breaks in front of a visitor. To use Resend/Mailchimp/Supabase instead,
 replace the body of `deliver()` in `src/app/api/notify/route.ts`.
 
+## Catalogue and enquiries
+
+`/catalogue` shows the stock catalogue (data in `src/lib/catalogue.ts`, photos in
+`public/images/catalogue/`; replace a photo by dropping a file of the same name in).
+Visitors add products to an enquiry list, give a name and an optional note, and the
+last step opens WhatsApp with the whole list already written, addressed to the shop
+number in `src/lib/site.ts` (`site.phone`). They press send themselves. There is no
+payment on the site, and nothing to set up: it needs no keys, no database and no
+mailbox. It is free.
+
+The message arrives from the visitor's own WhatsApp number, which is the human
+check. Spam that does arrive can be dealt with in WhatsApp (block and report;
+Business app settings for unknown senders). The list a visitor builds is kept in
+their browser for 15 minutes, then forgotten (`TTL_MS` in `src/lib/enquiryList.ts`),
+and cleared when they open WhatsApp.
+
+### Checking it works
+
+Open `/catalogue`, add a product, go through the steps and press Open WhatsApp. The
+chat should open to the shop number with the products, total, note and name filled in.
+
 ## Deploying
 
 Push to GitHub, import the repo in Vercel, accept the defaults. No build

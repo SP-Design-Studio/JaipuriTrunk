@@ -15,6 +15,8 @@ export const site = {
     instagram: "https://instagram.com/jaipuri_trunk",
     email: "store@jaipuritrunk.com",
   },
+  /** The shop's own number, as printed on the catalogue cover. */
+  phone: { display: "+91 88978 55545", tel: "+918897855545" },
 } as const;
 
 /**
